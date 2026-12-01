@@ -13,7 +13,6 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
-# La cadena de conexión NO va en el código: se lee de la variable de entorno MONGO_URI (Render)
 client = MongoClient(os.environ["MONGO_URI"])
 db = client["wheels_alpes"]
 
