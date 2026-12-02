@@ -1,0 +1,26 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["id_viaje", "id_conductor", "id_pasajero", "zona_origen", "calificacion", "comentario", "fecha_creacion", "estado"],
+    "properties": {
+      "id_viaje": { "bsonType": "int" },
+      "id_conductor": { "bsonType": "int" },
+      "id_pasajero": { "bsonType": "int" },
+      "zona_origen": { "bsonType": "string" },
+      "calificacion": { "bsonType": "int" },
+      "comentario": { "bsonType": "string" },
+      "fecha_creacion": { "bsonType": "date" },
+      "estado": { "bsonType": "string" },
+      "fecha_modificacion": { "bsonType": "date" },
+      "fecha_eliminacion": { "bsonType": "date" },
+      "respuesta_conductor": {
+        "bsonType": "object",
+        "required": ["comentario_respuesta", "fecha_respuesta"],
+        "properties": {
+          "comentario_respuesta": { "bsonType": "string" },
+          "fecha_respuesta": { "bsonType": "date" }
+        }
+      }
+    }
+  }
+}

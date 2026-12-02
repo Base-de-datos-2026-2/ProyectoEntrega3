@@ -1,0 +1,14 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["id_viaje", "id_conductor", "id_pasajero", "calificacion", "fecha_creacion"],
+    "properties": {
+      "id_viaje": { "bsonType": "int" },
+      "id_conductor": { "bsonType": "int" },
+      "id_pasajero": { "bsonType": "int" },
+      "calificacion": { "bsonType": "int" },
+      "comentario": { "bsonType": "string" },
+      "fecha_creacion": { "bsonType": "date" }
+    }
+  }
+}
