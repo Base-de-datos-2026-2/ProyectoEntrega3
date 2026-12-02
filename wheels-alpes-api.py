@@ -13,6 +13,7 @@ app.add_middleware(
     allow_headers=["*"]
 )
 
+# La cadena de conexión NO va en el código: se lee de la variable de entorno MONGO_URI (Render)
 client = MongoClient(os.environ["MONGO_URI"])
 db = client["wheels_alpes"]
 
@@ -173,3 +174,28 @@ def rfa2(id_pasajero: int):
     ]))
     return {"resenas_escritas": escritas,
             "promedio_recibido": recibido[0] if recibido else None}
+
+
+# ---------- Endpoints planos (cada bloque es una lista simple, para las fuentes REST de APEX) ----------
+@app.get("/rfa1/{id_conductor}/resumen")
+def rfa1_resumen(id_conductor: int, anio: int = 2026):
+    r = rfa1(id_conductor, anio)
+    if not r["resumen"]:
+        return []
+    return [{**r["resumen"], "eliminadas": r["eliminadas"]}]
+
+
+@app.get("/rfa1/{id_conductor}/mensual")
+def rfa1_mensual(id_conductor: int, anio: int = 2026):
+    return rfa1(id_conductor, anio)["mensual"]
+
+
+@app.get("/rfa2/{id_pasajero}/escritas")
+def rfa2_escritas(id_pasajero: int):
+    return rfa2(id_pasajero)["resenas_escritas"]
+
+
+@app.get("/rfa2/{id_pasajero}/recibido")
+def rfa2_recibido(id_pasajero: int):
+    r = rfa2(id_pasajero)["promedio_recibido"]
+    return [r] if r else []
